@@ -1,0 +1,32 @@
+#include <stdio.h>
+
+// Function declaration
+int sumOfNaturalNumbers(int n);
+
+int main() {
+    int num;
+
+    printf("Enter a positive integer: ");
+    scanf("%d", &num);
+
+    // Validate if the number is a positive integer
+    if (num < 1) {
+        printf("Please enter a valid natural number (greater than 0).\n");
+    } else {
+        printf("Sum of the first %d natural numbers is: %d\n", num, sumOfNaturalNumbers(num));
+    }
+
+    return 0;
+}
+
+// Recursive function to calculate sum
+int sumOfNaturalNumbers(int n) {
+    // Base Case: when n drops to 1, return 1
+    if (n == 1) {
+        return 1;
+    }
+    // Recursive Case: add n to the sum of (n-1)
+    else {
+        return n + sumOfNaturalNumbers(n - 1);
+    }
+}
